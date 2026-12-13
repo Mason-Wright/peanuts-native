@@ -25,13 +25,18 @@ romfs_marker	SOUND/Stream_Voice.ktsl2stbin
 zip_store	.decal:.g1n:.g1t:.grass:.ktsl2asbin:.ktsl2stbin:.mp4:.pefc:.pktf:.zl_
 
 # ---- Memory ----
-# guess: main sets a heap of at most the pool − 64 MB: a 3328 MB heap region
+# measured on the AYN Thor (Adreno 740, Turnip T30) in two runs: the 30-minute run (12 Dec, 1,823 s) and a session of about 2.8 h (13 Dec, at the 60 fps variant)
+# with a fight, a cutscene and a hero swap while dumpsys meminfo sampled the :game process every 10 s
+# main sets one heap of 3.10 GB and never grows it ("[mem] heap 3.10 GB (heap region 3.25 GB)", the only heap line in both logs), within this block's 3.25 GB heap region
 mem_reserve	0x100000000
-# guess
+# no MapPhysicalMemory into the alias region reached 0.25 GB in either run (no "[mem] alias region mapped" line, which comes every 256 MB);
+# with address_space 39 the alias region is the Switch's 64 GB anyway
 mem_alias	0x10000000
-# guess: Fire Emblem: Three Houses' values (same SDK and engine)
+# the default (game.py KEY_DEFAULTS): no stack fault in either run
 mem_stack	0x10000000
-# guess
+# the default, the Switch's 3285 MB (the total GetInfo reports); nothing is mapped past it (no "reported total" or map limit line in either log)
+# footprint at the peak of the sampled stretch: PSS 3,971 MiB (2,662 MiB of it graphics), peak RSS (VmHWM, since the process started) 2,763 MiB;
+# the Thor's MemAvailable never went under 7,734 MiB of 15,255 MiB
 app_pool	0xCD500000
 # the NPDM declares 0 MB of system resource: IsVirtualAddressMemoryEnabled is false, as on Horizon (Big Brain Academy: Brain vs. Brain sets a heap only then)
 mem_used	0x7000000

@@ -28,7 +28,7 @@ No rewriter cuts of its own and no `patches.py`.
 |---|---|---|
 | Option **Level lighting fix** (`DM_VK_RC_GPU`), recommended on Turnip | [`game.tsv`](game.tsv) `option` / `recommend` rows | the GPU decides the game's render conditions; see [Rendering](#rendering) |
 | GLSLC capture (`/glslc_capture/=runtime` in `shader_groups`) | `game.tsv` | the game compiles some shaders with its own GLSLC at run time, as Three Houses |
-| 4 GB layout: `mem_reserve 0x100000000`, `mem_alias 0x10000000`, `mem_stack 0x10000000`, `app_pool 0xCD500000` | `game.tsv` | the NPDM declares no system resource; Three Houses' values (same SDK and engine), not measured for this game |
+| 4 GB layout: `mem_reserve 0x100000000`, `mem_alias 0x10000000`, `mem_stack 0x10000000`, `app_pool 0xCD500000` | `game.tsv` | measured on the Thor (two runs, 30 min and ~2.8 h): one 3.10 GB heap in a 3.25 GB heap region, no alias-region maps reaching 0.25 GB, nothing mapped past the pool; footprint at the peak PSS 3,971 MiB (2,662 MiB graphics), VmHWM 2,763 MiB. `mem_stack` and `app_pool` are the defaults |
 
 ## Rendering
 
